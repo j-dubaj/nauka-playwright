@@ -1,0 +1,10 @@
+# Biblioteki — nie wysyłamy ich na GitHuba (odtworzy je `npm install`)
+node_modules/
+
+# Wyniki testów i raporty — generowane przy każdym uruchomieniu
+test-results/
+playwright-report/
+
+# Sekrety i pliki lokalne
+.env
+*.log
