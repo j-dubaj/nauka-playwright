@@ -50,3 +50,19 @@ test('GET /users/1 zwraca 200 i dane uzytkownika', async ({ request }) => {
   expect(body.name.length).toBeGreaterThan(0);
   expect(body.email).toContain('@');
 })
+test('GET /posts zwraca 100 postow, suma userId = 550', async ({ request }) => {
+  const response = await request.get('/posts');
+
+  expect(response.status()).toBe(200);
+
+  const body = await response.json();
+
+  let suma = 0;
+
+  for (const post of body) {
+    suma = suma + post.userId;
+  }
+
+  expect(body.length).toBe(100);
+  expect(suma).toBe(550);
+});
