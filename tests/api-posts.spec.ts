@@ -57,12 +57,23 @@ test('GET /posts zwraca 100 postow, suma userId = 550', async ({ request }) => {
 
   const body = await response.json();
 
+  expect(body.length).toBe(100);
+  expect(sumaUserId(body)).toBe(550);
+});
+function suma(a: number, b: number): number {
+  return a + b;
+}
+
+test('funkcja suma dziala', async () => {
+  expect(suma(2, 3)).toBe(5);
+});
+
+function sumaUserId(posty: any []): number {
   let suma = 0;
 
-  for (const post of body) {
+  for (const post of posty) {
     suma = suma + post.userId;
   }
 
-  expect(body.length).toBe(100);
-  expect(suma).toBe(550);
-});
+  return suma;
+}
