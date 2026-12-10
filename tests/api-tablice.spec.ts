@@ -42,3 +42,16 @@ test('znajdź post o id 42', async ({ request }) => {
     expect(post42?.userId).toBe(5);
     expect(post42?.title).toBe('commodi ullam sint et excepturi error explicabo praesentium voluptas');
 })
+
+test('przechwycenie bledu dziala', async () => {
+    let wynik = 'nie udalo sie';
+
+    try {
+        JSON.parse('to nie jest JSON');
+        wynik = 'udalo sie';
+    } catch (blad) {
+        wynik = 'blad przechwycony';
+    }
+
+    expect(wynik).toBe('blad przechwycony');
+});

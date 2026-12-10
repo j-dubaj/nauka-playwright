@@ -8,3 +8,6 @@ playwright-report/
 # Sekrety i pliki lokalne
 .env
 *.log
+
+# Moje prywatne notatki — zostają tylko na tym komputerze
+SCIAGA-SKLADNIA.md
